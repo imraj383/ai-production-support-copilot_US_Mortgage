@@ -1,0 +1,9 @@
+ TBA netting service reduces members’ overall TBA settlement obligations by netting trades versus FICC. This frees up valuable capital by greatly reducing the number of trades requiring allocation and eventual settlement, which, in turn, lowers clearing costs. TBA netting also decreases operational risk, reduces fail costs, and provides a level of volume insensitivity. SIFMA establishes various standard product classes (known as Classes A, B, C and D) and associated settlement dates for each Class. The SIFMA Classes and settlement dates are industry recognized and provide the foundation of the MBSD TBA netting process.
+
+Three business days prior to the SIFMA established settlement date (known as “72 Hour Day”), TBA netting for the applicable Class occurs. On this date, all TBA trades within that Class that have been designated for TBA netting (i.e., that were submitted as Settlement Balance Order Destined (“SBOD”)) and that have been fully matched are netted. The final net TBA settlement obligations are designated as Settlement Balance Order (“SBON”) positions. TBA trades that were submitted as TFTD transactions are not eligible for the TBA Net. The TBA netting algorithm is designed to provide for the lowest possible number of TBA settlement obligations.
+
+The following example will be used throughout this Section.
+
+Table
+
+Description automatically generated

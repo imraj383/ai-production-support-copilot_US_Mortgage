@@ -1,0 +1,30 @@
+The Electronic Pool Notification System (“EPN”) provides an electronic communication network for transmitting MBS pool allocation information quickly, efficiently, and reliably. EPN would be used to communicate the pool allocations for the SBON and TFTD positions; the service is also extended to STIP trades. MBSD EPN membership is separate and distinct from MBSD Clearing membership; whereas all Clearing Members must also be members of EPN, the reverse is not true. Other key differences are:
+
+All RTTM® eligible securities are eligible for EPN, but the universe of EPN eligible securities is larger than that of RTTM®.
+Pool allocations communicated via EPN are not subject to Risk Management.
+EPN is a non-guaranteed service.
+
+As FICC is the central counterparty to all TBA trades, the sellers must submit their allocation versus the appropriate FICC novation account. EPN is used by sellers to convey details of pools they will deliver in satisfaction of their TBA obligations. Once validated for message structure, FICC will perform validations to ensure the allocation conforms to SIFMA Guidelines and associated TBA position exists in the system.* FICC will then turn the allocation to one or more matching buyers, and submit the allocations to the RTTM® Pool Comparison system for further processing. STIP allocations have different rules that was previously described in this site.
+
+EPN messages are limited to a maximum size of 50 good delivery millions and 250 pools.** Each message has two main components: 1) the header, which contains information pertaining to the TBA trade, and 2) the pool detail, which contains the information for the allocated pools.
+
+Since many MBSD members maintain more than one account, EPN supports a multiple-account structure. When sending an EPN message to a dealer with multiple accounts, it is the sender’s responsibility to identify the appropriate FICC novation account. EPN also supports a sub-account structure, which is used by firms that maintain multiple internal accounts. The sub-account field is used to identify a sub-account of the contra party. The MBSD Clearing account in which the TBA trade was submitted and compared should be the same account used for EPN when communicating allocations for the TBA trade.
+
+For the TBA trade to be eligible for settlement on CSD, the seller must notify the FICC of the pools it plans to deliver by 3:00 p.m. (ET) on 48-hour day. Given the time sensitive nature of the allocation process, all EPN messages are time-stamped and EPN applies multiple time-stamps to messages. The most important one for users is the T2 time-stamp. The T2 time-stamp represents the official time the message is validated by EPN. It is the time-stamp used to determine good delivery, i.e. the pools were allocated prior to 3:00 p.m. (3:00:01 is late delivery). All EPN reporting is available via RTTM® report center, and provides a confirmation according to SEC Rule 10b-10.***
+
+*EPN Processing Schedule and Timeframe is available on the DTCC.com under MBSD User Documentation
+
+Types of EPN Messages
+EPN users may exchange different types of messages to accomplish notification.
+
+Original Notification (“ON”)
+Used by the seller to notify the buyer of the pools it will deliver for outstanding TBA positions.
+
+Cancel & Correct (“CC”)
+Also known as the Pool Substitution message, this message allows a seller to notify the buyer to disregard the pools from a previously submitted ON message and to replace those pools with the new pool details provided in the CC message.
+
+Don’t Know (“DK”)
+Used by the buyer to notify a seller that it does not agree with the terms of the previously sent ON. Buyers can also DK the replacement pools from a CC.
+
+Cancel (“CX”)
+Used by the seller to notify a buyer to disregard the terms of a previously sent ON. This code is not applicable to allocations versus FICC.

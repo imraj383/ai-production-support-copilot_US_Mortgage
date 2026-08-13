@@ -1,0 +1,43 @@
+A mortgage-backed security represents an ownership interest in mortgage loans made by financial institutions to finance a borrower’s purchase of a home or other real estate. Mortgage-backed securities are created when mortgage loans are packaged, or “pooled,” by issuers or servicers, and securities are issued for sale to investors. As the underlying mortgage loans are paid off by the borrowers, the investors in the securities receive payments of interest and principal.
+
+About Mortgage-Backed Securities
+Mortgage-backed securities play a crucial role in the availability and cost of housing in the United States. The ability to securitize mortgage loans enables mortgage lenders and mortgage bankers to access a larger reservoir of capital, which makes financing available to home buyers at lower costs and spreads the flow of funds to areas of the country where capital may be scarce.
+
+Asset securitization began when the first mortgage pass-through security was issued in 1970, with a guarantee by the Government National Mortgage Association (“GNMA” or “Ginnie Mae”). The most basic mortgage-backed securities, known as pass-throughs or participation certificates (“PCs”), represent a direct ownership interest in a pool of mortgage loans. Shortly after this issuance, both the Federal Home Loan Mortgage Corporation (“FHMLC” or “Freddie Mac”) and Federal National Mortgage Association (“FNMA” or “Fannie Mae”) began issuing mortgage-backed securities.
+
+Although mortgage-backed securities are fixed-income securities that entitle investors to payments of principal and interest, they differ from corporate and Treasury securities in significant ways. With a mortgage-backed security, the ultimate borrower is the homeowner who takes on a mortgage loan. Because the homeowner’s monthly payments include both interest and principal, the mortgage-backed security investor’s principal is returned over the life of the security, or amortized, rather than repaid in a single lump sum at maturity.
+
+Mortgage-backed securities provide payments to investors that include varying amounts of both principal and interest, due to the flexibility that the homeowner has in being able to pay more than the minimum payment required by the loan agreement. As the principal is repaid, or prepaid, interest payments become smaller because the payments are based on a lower amount of outstanding principal. In addition, while most bonds pay interest semiannually, mortgage-backed securities may pay interest and principal monthly, quarterly or semiannually, depending on the structure and terms of the issue. Most mortgage pass-through securities are based on fixed-rate mortgage loans with an original maturity of 30 years, but typically most of these loans will be paid off much earlier.
+
+MBSD processes pass-through mortgage-backed securities issued by Ginnie Mae, Fannie Mae and Freddie Mac. MBSD as a CCP offers members risk management and operational efficiencies. With respect to MBSD Clearing Members, MBSD processing consists of the following steps:
+
+1. Trade comparison and reporting;
+2. Risk Management;
+3. TBA netting (for Settlement Balance Order Destined (“SBOD”) trades only;
+4. Do-Not-Allocate (DNA);
+5. EPN allocation*;
+6. Pool comparison;
+7. Pool netting;
+8. Expanded Pool netting;
+9. TBA Re-Price;
+10. Settlement versus FICC;
+11. Cash Settlement;
+
+The trade comparison and TBA netting systems form the basis of all other MBSD services. These systems are used to compare trades in eligible mortgage-backed securities, and later to net TBA trades within their SIFMA-defined Class. Members submit trade details, in the form of “Trade Instructs,” to MBSD for bilateral comparison (also referred to as matching)**. TBA Netting eligible trades are referred to as SBOD; however, not all trades submitted to MBSD are TBA netting eligible. TBA trades that are not netting destined are submitted as TBA Trade-for-Trades (“TFTDs”). MBSD also compares and processes SPTs, STIPs, and options, none of which are netting eligible. All compared trades except for options are novated and face FICC as the counterparty for allocation and settlement. All compared trades are subject to MBSD’s risk management.
+
+The final positions resulting from the “TBA Net” constitute settlement obligations. TBA trades that were submitted as TBA TFTD transactions are not netted at the TBA level, however, such trades constitute TBA settlement obligations. Members who have offsetting positions can submit DNA requests to pair-off and exclude these positions from the allocation process. For the remaining positions,the selling members of TBA trades communicate the pools that they intend to deliver in satisfaction of TBA settlement obligations to FICC via the EPN System then FICC will in turn communicate the pool information to the buying members. Members have the option to further submit these pool details, in the form of “Pool Instructs,” into the pool netting system for bilateral matching or FICC will force compare the pool instructs based on the EPN submission details. On the evening prior to delivery date, matched Pool Instructs that meet the criteria for inclusion in pool netting are netted to further decrease the number and value of securities settlements that need to take place. SPTs and STIPs, which are TFTDs, constitute obligations but are not eligible for TBA or Pool Netting.
+
+MBS Novation extends the services rolled out with Pool Netting, which introduced the comparison, trade guarantee, netting and central counterparty settlement of pool allocations submitted in satisfaction of members’ outstanding TBA obligations. Novation establishes FICC as the single counterparty for all transactions and introduces the following benefits:
+
+1. Trade Novation
+2. Odd-lot TBA Netting
+3. Do-Not-Allocate (DNA)
+4. Support of stipulated TBAs (STIPs)
+
+For Dealer vs. Dealer trades, when both parties have submitted their trade to FICC, and all fields required for comparison match exactly, the trade will achieve a matched (compared) state. FICC will novate the Dealers’ trade upon comparison and become the counterparty to the trade, i.e. FICC’s novation account will become the buyer to every seller and the seller to every buyer.
+
+For Broker vs. Dealer trades, only fully matched (“FMAT”) trades will be novated. The counterparty to each Dealer trade will become a FICC novation account, and this account will be listed as the counterparty on all trade output. FICC will not novate versus a broker.
+
+FICC will utilize separate novation accounts for TBA, SPT and STIP activity as indicated below.
+
+MBS Trade Novation
