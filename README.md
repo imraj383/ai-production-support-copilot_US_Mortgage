@@ -2,7 +2,7 @@
 
 Advance RAG becomes :-
 
-questions.json
+<!-- questions.json
       │
       ▼
 Multi Query
@@ -33,4 +33,4 @@ build_context()
              │
        ┌─────┴─────┐
        ▼           ▼
-Faithfulness   Relevance
+Faithfulness   Relevance -->
