@@ -1,0 +1,1571 @@
+{
+  "summary": {
+    "hit_rate": 1.0,
+    "recall_at_5": 1.0,
+    "mrr": 1.0,
+    "faithfulness": 5.0,
+    "answer_relevance": 4.625
+  },
+  "results": [
+    {
+      "id": "q1",
+      "question": "What does MQRC_CONNECTION_BROKEN (error 2009) mean in IBM MQ?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "**MQRC_CONNECTION_BROKEN** is IBM MQ **reason code 2009 (0x000007D9)**, with constant **MQRC_CONNECTION_BROKEN**.[1]\n\nIt means the **connection to the queue manager has been lost**, typically **mid-operation after a connection had already been established**.[1] In troubleshooting summaries, it is described as **\u201cConnection lost mid-operation.\u201d**[3]\n\nCommon causes include:\n\n- Queue manager shutdown or crash while clients were connected.[1]\n- Network interruption, firewall timeout, or load balancer idle-connection drop.[1]\n- Channel timeout due to `DISCINT` / `HBINT` inactivity handling.[1]\n- TCP keepalive settings being too aggressive or too lenient.[1]\n- MQ channel agent `amqrmppa` failure.[4]\n- Resource exhaustion on the MQ server, such as memory, file descriptor, or thread limits.[4]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the provided context. It accurately states the reason code, constant, description, troubleshooting summary, and all listed common causes from Sources 1, 3, and 4.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly explains that MQRC_CONNECTION_BROKEN / reason code 2009 means the connection to the IBM MQ queue manager has been lost after being established, and provides relevant common causes. This fully addresses the question.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_error_2009.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_054"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_067"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_055"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_057"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "question": "What are common causes of IBM MQ error 2009?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "IBM MQ error 2009, **MQRC_CONNECTION_BROKEN**, means the connection to the queue manager was lost, typically during an operation after the connection had already been established.[1]\n\nCommon causes include:\n\n- Queue manager shutdown or crash while clients were connected.[1]\n- Network interruption, such as transient network failure, firewall timeout, or load balancer idle-connection drop.[1]\n- Channel timeout due to `DISCINT` or `HBINT`, where the server-connection channel disconnects an inactive client.[1]\n- TCP keepalive settings that are too aggressive or too lenient at the OS or MQ level.[1]\n- MQ channel agent process failure, such as `amqrmppa` crashing or being killed.[3]\n- Resource exhaustion on the MQ server, including memory, file descriptor, or thread limits on the queue manager host.[3]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by the provided context. It accurately identifies IBM MQ error 2009 as MQRC_CONNECTION_BROKEN, describes it as a lost connection to the queue manager during an established operation, and lists common causes that are all explicitly stated in Sources [1] and [3].",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly explains that IBM MQ error 2009 is MQRC_CONNECTION_BROKEN and lists several common, relevant causes such as queue manager shutdown/crash, network interruptions, firewall/load balancer timeouts, channel heartbeat/disconnect settings, channel agent failure, and server resource exhaustion.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_error_2009.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_054"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_055"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_067"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_057"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "question": "How do you enable automatic client reconnection in IBM MQ?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "Enable MQ automatic client reconnection by setting `DEFRECON(YES)` on the client-connection channel (`CHLTYPE(CLNTCONN)`) [1]:\n\n```mqsc\nALTER CHANNEL(<CHANNEL_NAME>) CHLTYPE(CLNTCONN) DEFRECON(YES)\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [1] explicitly states to use MQ automatic client reconnection by setting DEFRECON(YES) on the CLNTCONN channel and provides the same MQSC command.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer gives a valid way to enable automatic client reconnection using the CLNTCONN channel DEFRECON(YES) attribute. However, it is incomplete because IBM MQ can also enable it at the application level using MQCONNX options such as MQCNO_RECONNECT or MQCNO_RECONNECT_Q_MGR, and DEFRECON only applies as the default behavior for clients using that channel definition.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_056"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_error_2009.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_058"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_054"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_055"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "question": "What does MQRC_NOT_AUTHORIZED (error 2035) mean?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "**MQRC_NOT_AUTHORIZED** is IBM MQ **Reason Code 2035 (0x000007F3)**, and it means the user is **not authorized to perform the requested operation**.[1]\n\nIt indicates a **security or permission failure** and commonly occurs when the connecting user lacks required permissions.[1][3] Common causes include:\n\n- The user is not a member of the `mqm` group or equivalent.[1]\n- CHLAUTH rules are blocking access, including default rules that block administrative access from remote clients.[1]\n- Required object authority records are missing, such as `connect`, `inq`, `put`, or `get` permissions on the queue manager or queue.[1]\n- CONNAUTH is enabled and valid credentials were not supplied.[5]\n- A privileged/admin user is blocked over SVRCONN channels by default in MQ 8.0+.[5]\n- An SSL/TLS certificate DN does not match the channel `SSLPEER` filter.[5]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the provided context. It accurately states the reason code, meaning, security/permission nature, and lists common causes that are all explicitly present in the sources.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly explains that MQRC_NOT_AUTHORIZED / reason code 2035 means the user is not authorized to perform the requested operation, and adds relevant common causes such as missing permissions, CHLAUTH blocks, CONNAUTH issues, and SSLPEER mismatches.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_error_2035.md",
+          "chunk_id": "mq_error_2035_059"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_error_2035.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_067"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_error_2035.md",
+          "chunk_id": "mq_error_2035_061"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2035.md",
+          "chunk_id": "mq_error_2035_060"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "question": "How do you grant queue manager connect authority to a user in IBM MQ?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "Grant queue manager connect authority with `setmqaut`:\n\n```bash\nsetmqaut -m <QMGR_NAME> -t qmgr -p <USER_ID> +connect +inq\n```\n\nThis grants the specified user connect and inquire authority on the queue manager. [1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is directly supported by the context. Source [1] explicitly lists the same setmqaut command under 'Grant queue manager connect authority,' including '+connect +inq', which supports the explanation that it grants connect and inquire authority on the queue manager.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer correctly identifies using setmqaut on the queue manager object with +connect for the user, which addresses the question. However, it also grants +inq, an additional authority not required by the question and potentially an unnecessary overgrant.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_error_2035.md",
+          "chunk_id": "mq_error_2035_061"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_error_2035.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_error_2035.md",
+          "chunk_id": "mq_error_2035_059"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_error_2035.md",
+          "chunk_id": "mq_error_2035_060"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2035.md",
+          "chunk_id": "chunk_5"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "question": "What does MQRC_Q_MGR_NOT_AVAILABLE (error 2059) mean?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "**MQRC_Q_MGR_NOT_AVAILABLE**, reason code **2059 (0x0000080B)**, means the application attempted to connect to an IBM MQ queue manager, but the queue manager is **not available for connection** because it is **not running or not reachable**.[1]\n\nCommon causes include:\n\n- The **queue manager is not running**.[1]\n- The **MQ listener** on the target host/port is not active.[1]\n- **Network connectivity issues**, such as a firewall blocking the MQ port or DNS resolution failure.[1]\n- **Incorrect connection parameters**, such as the wrong hostname, port, or queue manager name.[1]\n\nIn summary, error **2059** indicates the queue manager is **not reachable or not running**.[2]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. It accurately states the reason code, constant, description, and common causes for IBM MQ error 2059, all of which are explicitly provided in Sources [1], [2], and [3].",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "Directly answers the question by explaining that MQRC_Q_MGR_NOT_AVAILABLE (2059) means the IBM MQ queue manager is not available for connection, typically because it is not running, not reachable, or connection parameters/listener/network are incorrect.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_error_2059.md",
+          "chunk_id": "mq_error_2059_063"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_067"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_error_2059.md",
+          "chunk_id": "chunk_3"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_error_2009.md",
+          "chunk_id": "chunk_4"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_058"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "question": "What are the common causes of MQ error 2059?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "Common causes of IBM MQ error **2059 / MQRC_Q_MGR_NOT_AVAILABLE** include:\n\n- The **queue manager is not running** or was never started.[1]\n- The **MQ listener is not running** on the target host/port.[1]\n- **Network connectivity issues**, such as a firewall blocking the MQ port or DNS resolution failure for the queue manager hostname.[1]\n- **Incorrect connection parameters**, such as the wrong hostname, port, or queue manager name.[1]\n- The **SVRCONN channel is not defined or is inactive/stopped**.[3]\n- The queue manager has reached its **maximum channel instance limit**.[3]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the provided context. It accurately lists the common causes from Sources [1]/[2] and [3], including queue manager not running, listener not running, network issues, incorrect connection parameters, inactive or undefined SVRCONN channel, and max channels reached.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly addresses the question by identifying MQ error 2059 as MQRC_Q_MGR_NOT_AVAILABLE and listing the major common causes, including queue manager not running, listener/network issues, incorrect connection parameters, channel problems, and channel instance limits.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_error_2059.md",
+          "chunk_id": "mq_error_2059_063"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_error_2059.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_error_2059.md",
+          "chunk_id": "mq_error_2059_064"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_067"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_069"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "question": "How do you check the status of all queue managers in IBM MQ?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "Use the `dspmq` command to list all IBM MQ queue managers and their status: [1]\n\n```bash\ndspmq\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by Source [1], which explicitly states that `dspmq` lists all queue managers and their status.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly and correctly identifies the IBM MQ command `dspmq`, which displays all queue managers and their status.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_069"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_055"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_error_2059.md",
+          "chunk_id": "mq_error_2059_064"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_error_2059.md",
+          "chunk_id": "chunk_4"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2059.md",
+          "chunk_id": "mq_error_2059_063"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "question": "What does MQRC 2053 mean and how do you resolve a full queue?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "MQRC 2053 means `MQRC_Q_FULL`: the queue has reached its maximum depth (`MAXDEPTH`). [3]\n\nTo investigate and resolve:\n\n1. Check the queue\u2019s current depth and maximum depth: [1]\n```bash\necho \"DISPLAY QLOCAL(<QUEUE_NAME>) CURDEPTH MAXDEPTH\" | runmqsc <QMGR_NAME>\n```\n\n2. Find queues that are full: [1]\n```bash\necho \"DISPLAY QLOCAL(*) WHERE(CURDEPTH GE MAXDEPTH)\" | runmqsc <QMGR_NAME>\n```\n\n3. Check whether a consuming application is connected/running by reviewing input and output process counts: [2]\n```bash\necho \"DISPLAY QSTATUS(<QUEUE_NAME>) IPPROCS OPPROCS\" | runmqsc <QMGR_NAME>\n```\n\n4. If appropriate, increase the queue\u2019s maximum depth: [1]\n```bash\necho \"ALTER QLOCAL(<QUEUE_NAME>) MAXDEPTH(100000)\" | runmqsc <QMGR_NAME>\n```\n\n5. Review MQ error logs for related details: [1]\n```bash\ntail -200 /var/mqm/qmgrs/<QMGR_NAME>/errors/AMQERR01.LOG\ntail -200 /var/mqm/errors/AMQERR01.LOG\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. It correctly identifies MQRC 2053 as MQRC_Q_FULL, explains that the queue reached MAXDEPTH, and lists troubleshooting commands that appear in the provided sources: checking CURDEPTH/MAXDEPTH, finding full queues, checking IPPROCS/OPPROCS, increasing MAXDEPTH if appropriate, and reviewing MQ error logs.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer correctly identifies MQRC 2053 as MQRC_Q_FULL, meaning the queue has reached MAXDEPTH, and provides useful MQSC commands to check CURDEPTH/MAXDEPTH, identify full queues, inspect consumer process counts, increase MAXDEPTH, and review logs. It mostly answers the resolution part, but it could be more complete by explicitly advising to restart/fix consumers, drain/process messages, clear or move messages only if appropriate, and address the root cause rather than only increasing MAXDEPTH.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_070"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_071"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_067"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "chunk_4"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_069"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "question": "How do you check for stuck messages due to uncommitted transactions in IBM MQ?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To check for stuck messages due to uncommitted transactions in IBM MQ, use these `runmqsc` checks:\n\n```bash\n# Check if messages are locked by uncommitted transactions\necho \"DISPLAY QSTATUS(<QUEUE_NAME>) TYPE(HANDLE) ALL\" | runmqsc <QMGR_NAME>\n```\n\n```bash\n# Check for long-running uncommitted units of work\necho \"DISPLAY CONN(*) TYPE(CONN) WHERE(UOWSTATE EQ UNRESOLVED)\" | runmqsc <QMGR_NAME>\n```\n\nThese commands are listed for identifying stuck messages and uncommitted or unresolved units of work in IBM MQ.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the provided context. Source [1] and [2] explicitly list the same runmqsc commands under 'Stuck Messages' for checking messages locked by uncommitted transactions and long-running unresolved units of work.",
+      "answer_relevance_score": 3,
+      "answer_relevance_reason": "The answer gives some relevant IBM MQ commands, especially DISPLAY QSTATUS(queue) TYPE(HANDLE) ALL for identifying handles that may be involved. However, it misses the key check for uncommitted messages on the queue, typically DISPLAY QSTATUS(<QUEUE>) TYPE(QUEUE) ALL and look for UNCOM(YES). The DISPLAY CONN query using UOWSTATE EQ UNRESOLVED is too narrow because ordinary uncommitted transactions are often ACTIVE rather than UNRESOLVED, so it may miss the common case. Overall it partially answers the question but is incomplete and somewhat misleading.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_071"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_069"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_066"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_054"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "question": "Where are the MQ queue manager error logs located?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The MQ queue manager error log is located at:\n\n`/var/mqm/qmgrs/<QMGR>/errors/AMQERR01.LOG`\n\nReplace `<QMGR>` with the queue manager name. [1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer exactly matches the queue manager error log path provided in the context and correctly notes replacing <QMGR> with the queue manager name.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer gives the standard Unix/Linux IBM MQ queue manager error log location and identifies the main log file. However, it is incomplete because MQ keeps multiple rotated error logs in that directory and the location differs on Windows or if the MQ data path is customized.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_074"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_070"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_055"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2059.md",
+          "chunk_id": "mq_error_2059_064"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "question": "How do you run RDQM local queue testing?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To run RDQM local queue testing, update all required values with the correct values, then run this command: [1]\n\n```bash\n/opt/mbse-sb/SB/Java/openjdk8/bin/java -cp \"./*\" com.broadridge.mbse.javalib.util.MQReadWriteUtility /opt/mbse-sb/SB/runtime/SB_Tools/mq_utility_new/mqutil/properties_pmco READ\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by the context. Sources [1] and [2] state that for RDQM local queue testing, required values should be updated and the exact Java command shown should be run.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer mostly addresses the question by providing a concrete command to run RDQM local queue testing. However, it is somewhat incomplete because it vaguely says to update required values without specifying which values or files, and it only shows a READ operation without explaining the full test workflow if more steps are needed.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "RDQMTesting.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "RDQMTesting.md",
+          "chunk_id": "RDQMTesting_075"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_067"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_error_2059.md",
+          "chunk_id": "mq_error_2059_063"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_073"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "question": "What is MongoDB error 11000?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "MongoDB error `11000` means a **Duplicate key error**.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is directly and completely supported by the context: Source [1] lists MongoDB error 11000 as 'Duplicate key error.'",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly and correctly identifies MongoDB error 11000 as a duplicate key error.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_000"
+        },
+        {
+          "citation_id": 3,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_003"
+        },
+        {
+          "citation_id": 4,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_005"
+        },
+        {
+          "citation_id": 5,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_007"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "question": "How do you enable slow query profiling in MongoDB?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To enable slow query profiling in MongoDB, run:\n\n```javascript\ndb.setProfilingLevel(1, { slowms: 100 })\n```\n\nThis enables profiling at level `1`, which captures slow queries only, with the slow query threshold set to `100` ms.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [1] explicitly shows the command `db.setProfilingLevel(1, { slowms: 100 })` and states that profiling level 1 captures slow queries only, with `slowms` set to 100.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly explains how to enable slow query profiling in MongoDB using db.setProfilingLevel(1, { slowms: 100 }) and correctly states that profiling level 1 captures only slow queries above the specified threshold.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_001"
+        },
+        {
+          "citation_id": 2,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_005"
+        },
+        {
+          "citation_id": 4,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_000"
+        },
+        {
+          "citation_id": 5,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_002"
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "question": "How do you check replica set health in MongoDB?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To check MongoDB replica set health, run:\n\n```javascript\nrs.status()\n```\n\nReview these key fields in the output: `members[].stateStr` for member role such as `PRIMARY`, `SECONDARY`, or `ARBITER`; `members[].health`, where `1` means the member is up; and `members[].optimeDate`, which shows the last oplog entry applied.[1]\n\nTo check replication lag, run:\n\n```javascript\nrs.printReplicationInfo()\nrs.printSecondaryReplicationInfo()\n``` \n\nThese commands are listed for replication lag diagnostics.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by Source [1], which lists rs.status() for replica set status, explains members[].stateStr, members[].health, and members[].optimeDate, and provides rs.printReplicationInfo() and rs.printSecondaryReplicationInfo() for replication lag diagnostics.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "Directly answers the question by identifying rs.status() as the primary command to check replica set health, explains the key health-related fields to inspect, and adds relevant replication lag commands for deeper diagnostics.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_002"
+        },
+        {
+          "citation_id": 2,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_000"
+        },
+        {
+          "citation_id": 3,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "chunk_3"
+        },
+        {
+          "citation_id": 4,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_006"
+        },
+        {
+          "citation_id": 5,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_001"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "question": "What is MySQL error 1205 and how do you diagnose it?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "MySQL error **1205** means **\u201cLock wait timeout exceeded\u201d**.[2]\n\nTo diagnose it, check the current InnoDB lock waits by querying `information_schema.innodb_lock_waits` joined with `information_schema.innodb_trx` to identify the waiting transaction/thread, blocking transaction/thread, and waiting query:[1]\n\n```sql\nSELECT r.trx_id AS waiting_trx, r.trx_mysql_thread_id AS waiting_thread,\n       b.trx_id AS blocking_trx, b.trx_mysql_thread_id AS blocking_thread,\n       r.trx_query AS waiting_query\nFROM information_schema.innodb_lock_waits w\nJOIN information_schema.innodb_trx b ON b.trx_id = w.blocking_trx_id\nJOIN information_schema.innodb_trx r ON r.trx_id = w.requesting_trx_id;\n```\n\nFor **MySQL 8.0+**, you can also inspect lock waits with:[1]\n\n```sql\nSELECT * FROM performance_schema.data_lock_waits;\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [2] defines error 1205 as 'Lock wait timeout exceeded,' and Source [1] provides the exact diagnostic InnoDB lock wait query and the MySQL 8.0+ performance_schema.data_lock_waits query included in the answer.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer correctly identifies MySQL error 1205 as 'Lock wait timeout exceeded' and gives practical diagnostic queries to find waiting and blocking transactions using InnoDB and Performance Schema. However, it is somewhat incomplete: it does not mention common diagnostic tools like SHOW ENGINE INNODB STATUS, SHOW PROCESSLIST, checking transaction duration/autocommit, or reviewing innodb_lock_wait_timeout, nor does it explain typical causes or next diagnostic steps after identifying the blocker.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_009"
+        },
+        {
+          "citation_id": 2,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_007"
+        },
+        {
+          "citation_id": 3,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "chunk_3"
+        },
+        {
+          "citation_id": 4,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_008"
+        },
+        {
+          "citation_id": 5,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "chunk_5"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "question": "How do you resolve MySQL error 1040 (too many connections)?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "MySQL error 1040 means \u201cToo many connections.\u201d [3]\n\nTo resolve it:\n\n1. Check current connection usage: [1]\n```sql\nSHOW STATUS LIKE 'Threads_connected';\nSHOW PROCESSLIST;\n```\n\n2. Compare current connections with the configured maximum: [1]\n```bash\nmysql -e \"SHOW VARIABLES LIKE 'max_connections';\"\nmysql -e \"SHOW STATUS LIKE 'Threads_connected';\"\n```\n\n3. Increase `max_connections` at runtime if needed: [1]\n```sql\nSET GLOBAL max_connections = 500;\n```\n\n4. Identify idle sleeping connections older than 300 seconds and generate `KILL` statements for them: [1]\n```sql\nSELECT CONCAT('KILL ', id, ';') FROM information_schema.processlist\nWHERE command = 'Sleep' AND time > 300;\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [3] states MySQL error 1040 means 'Too many connections,' and Source [1] provides the exact diagnostic and remediation commands listed: checking Threads_connected and processlist, comparing max_connections, increasing max_connections at runtime, and generating KILL statements for idle sleeping connections older than 300 seconds.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer correctly explains that error 1040 means too many connections and provides practical steps to inspect current connections, compare against max_connections, increase the limit, and kill idle sleeping sessions. However, it is somewhat incomplete because it does not mention making max_connections persistent in the MySQL configuration, checking application connection leaks/pooling, adjusting wait_timeout, or ensuring server resources can support a higher connection limit.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_008"
+        },
+        {
+          "citation_id": 2,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_007"
+        },
+        {
+          "citation_id": 4,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_018"
+        },
+        {
+          "citation_id": 5,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_011"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "question": "What does MySQL error 2006 'server has gone away' mean?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "MySQL error **2006** means **\u201cMySQL server has gone away\u201d**.[3]\n\nAccording to the knowledge base, common causes include:\n\n- `wait_timeout` or `interactive_timeout` being too low.[1]\n- `max_allowed_packet` being too small for large queries.[1]\n- The MySQL server crashing or restarting.[1]\n\nThe knowledge base suggests checking `wait_timeout` and `max_allowed_packet` with:\n\n```sql\nSHOW VARIABLES LIKE 'wait_timeout';\nSHOW VARIABLES LIKE 'max_allowed_packet';\n``` \n\nand increasing them if needed.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by the provided context. Source [3] identifies MySQL error 2006 as 'MySQL server has gone away,' and Source [1] lists the stated common causes and the exact SQL commands to check and potentially increase the relevant variables.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "Directly answers that MySQL error 2006 means the client lost connection to the MySQL server, and provides relevant common causes and diagnostic variables.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_011"
+        },
+        {
+          "citation_id": 3,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_007"
+        },
+        {
+          "citation_id": 4,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_008"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2009.md",
+          "chunk_id": "mq_error_2009_054"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "question": "What is ORA-01555 snapshot too old?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "ORA-01555 is an Oracle Database error described in the knowledge base as **\u201cSnapshot too old.\u201d** [1]\n\nNo further cause or remediation details for ORA-01555 are provided in the knowledge base.",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The context explicitly lists ORA-01555 as 'Snapshot too old' in the Oracle troubleshooting table, and the provided context contains no additional cause or remediation details for ORA-01555.",
+      "answer_relevance_score": 2,
+      "answer_relevance_reason": "The answer only restates that ORA-01555 means 'Snapshot too old' and identifies it as an Oracle Database error. It does not explain what the error actually means, why it occurs, or its implications, so it weakly addresses the question.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_013"
+        },
+        {
+          "citation_id": 2,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_018"
+        },
+        {
+          "citation_id": 4,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_007"
+        },
+        {
+          "citation_id": 5,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_011"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "question": "How do you find blocking sessions in Oracle?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To find blocking sessions in Oracle, query `v$lock` and `v$session` to identify the blocking SID/serial and the blocked SID/serial where `l1.block = 1` and the other session has a pending lock request (`l2.request > 0`). [1]\n\n```sql\nSELECT s1.sid AS blocking_sid, s1.serial# AS blocking_serial,\n       s1.username AS blocking_user, s1.program AS blocking_program,\n       s2.sid AS blocked_sid, s2.serial# AS blocked_serial,\n       s2.username AS blocked_user\nFROM v$lock l1\nJOIN v$session s1 ON s1.sid = l1.sid\nJOIN v$lock l2 ON l1.id1 = l2.id1 AND l1.id2 = l2.id2 AND l2.request > 0\nJOIN v$session s2 ON s2.sid = l2.sid\nWHERE l1.block = 1;\n```  \n[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the provided Oracle troubleshooting context. It accurately describes using v$lock and v$session, includes the conditions l1.block = 1 and l2.request > 0, and reproduces the SQL query from Source [1].",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly explains how to find blocking sessions in Oracle and provides a practical SQL query joining v$lock and v$session to identify blocking and blocked sessions. It includes the key conditions l1.block = 1 and l2.request > 0, which address the question well.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_015"
+        },
+        {
+          "citation_id": 3,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_016"
+        },
+        {
+          "citation_id": 4,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_020"
+        },
+        {
+          "citation_id": 5,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_013"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "question": "How do you check Oracle tablespace usage?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To check Oracle tablespace usage, run this SQL query:\n\n```sql\nSELECT df.tablespace_name,\n       ROUND(df.bytes / 1024 / 1024) AS size_mb,\n       ROUND((df.bytes - NVL(fs.bytes, 0)) / 1024 / 1024) AS used_mb,\n       ROUND(NVL(fs.bytes, 0) / 1024 / 1024) AS free_mb,\n       ROUND((df.bytes - NVL(fs.bytes, 0)) / df.bytes * 100, 2) AS pct_used\nFROM (SELECT tablespace_name, SUM(bytes) bytes FROM dba_data_files GROUP BY tablespace_name) df\nLEFT JOIN (SELECT tablespace_name, SUM(bytes) bytes FROM dba_free_space GROUP BY tablespace_name) fs\nON df.tablespace_name = fs.tablespace_name\nORDER BY pct_used DESC;\n```  \n\nIt reports each tablespace\u2019s total size, used space, free space, and percent used, ordered by highest usage first.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. It reproduces the tablespace usage SQL query from Source [1] and accurately describes the returned columns and ordering by percent used descending.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly provides a valid SQL query to check Oracle tablespace usage, including total size, used space, free space, and percentage used, which fully addresses the user's question for standard permanent tablespaces.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_014"
+        },
+        {
+          "citation_id": 3,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_013"
+        },
+        {
+          "citation_id": 4,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_016"
+        },
+        {
+          "citation_id": 5,
+          "source": "commoncommands.md",
+          "chunk_id": "commoncommands_025"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "question": "How do you find blocking queries in PostgreSQL?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To find blocking queries in PostgreSQL, query `pg_stat_activity` joined with `pg_locks` to match blocked sessions with blocking sessions; the blocker is identified where the matching lock is granted, and the blocked lock is filtered with `WHERE NOT bl.granted` [1][3].\n\n```sql\n-- Find blocked and blocking queries\nSELECT\n    blocked.pid AS blocked_pid,\n    blocked.usename AS blocked_user,\n    blocking.pid AS blocking_pid,\n    blocking.usename AS blocking_user,\n    blocked.query AS blocked_query,\n    blocking.query AS blocking_query,\n    blocked.wait_event_type\nFROM pg_stat_activity blocked\nJOIN pg_locks bl ON bl.pid = blocked.pid\nJOIN pg_locks kl ON kl.locktype = bl.locktype\n    AND kl.database IS NOT DISTINCT FROM bl.database\n    AND kl.relation IS NOT DISTINCT FROM bl.relation\n    AND kl.page IS NOT DISTINCT FROM bl.page\n    AND kl.tuple IS NOT DISTINCT FROM bl.tuple\n    AND kl.transactionid IS NOT DISTINCT FROM bl.transactionid\n    AND kl.pid != bl.pid\n    AND kl.granted\nJOIN pg_stat_activity blocking ON blocking.pid = kl.pid\nWHERE NOT bl.granted;\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the provided PostgreSQL troubleshooting context. It accurately describes using pg_stat_activity joined with pg_locks, identifies blocking locks via kl.granted, filters blocked locks with WHERE NOT bl.granted, and reproduces the SQL shown across sources [1] and [3].",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer mostly addresses the question by providing a practical SQL query using pg_stat_activity and pg_locks to identify blocked and blocking sessions and their queries. However, the query is not fully robust: it omits some lock identity fields, does not explicitly check lock mode conflicts, and does not mention the simpler modern PostgreSQL function pg_blocking_pids(), which is often the recommended approach. Still, it gives a usable method for finding blocking queries.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_020"
+        },
+        {
+          "citation_id": 2,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_021"
+        },
+        {
+          "citation_id": 4,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_018"
+        },
+        {
+          "citation_id": 5,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_015"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "question": "How do you check tables needing vacuum in PostgreSQL?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To check tables needing vacuum in PostgreSQL, query `pg_stat_user_tables` for tables with many dead tuples: [1]\n\n```sql\nSELECT schemaname, relname, n_dead_tup, last_vacuum, last_autovacuum\nFROM pg_stat_user_tables\nWHERE n_dead_tup > 10000\nORDER BY n_dead_tup DESC;\n```\n\nThis lists tables with `n_dead_tup > 10000`, along with the last manual and autovacuum times. [1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by the context. Source [1] provides the exact SQL query for identifying tables needing vacuum using pg_stat_user_tables with n_dead_tup > 10000, ordered by dead tuples, and includes last_vacuum and last_autovacuum columns.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer provides a practical PostgreSQL query using pg_stat_user_tables and n_dead_tup to identify tables that may need vacuuming, which directly addresses the question. However, it is somewhat simplified: a fixed threshold like 10000 is arbitrary, and a more complete answer would compare dead tuples against autovacuum thresholds/scale factors or consider dead-tuple percentage, table size, and autovacuum settings.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_022"
+        },
+        {
+          "citation_id": 2,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_023"
+        },
+        {
+          "citation_id": 4,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "chunk_4"
+        },
+        {
+          "citation_id": 5,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_018"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "question": "How do you check disk usage on a Linux server?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To check disk usage on a Linux server, use:\n\n```bash\ndf -h\n```\n\nThis shows filesystem disk usage in human-readable format. [1]\n\nTo check space used by files/directories under `/var/log`, use:\n\n```bash\ndu -sh /var/log/*\n```\n\nThis summarizes disk usage for each item in `/var/log`. [1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by the context. Source [1] lists both `df -h` and `du -sh /var/log/*` under 'Check Disk Usage', matching the commands provided in the answer.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly addresses how to check disk usage on a Linux server by providing the standard `df -h` command for filesystem usage and `du -sh` for directory-level usage, with brief explanations.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "commoncommands.md",
+          "chunk_id": "commoncommands_025"
+        },
+        {
+          "citation_id": 2,
+          "source": "commoncommands.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_023"
+        },
+        {
+          "citation_id": 4,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_003"
+        },
+        {
+          "citation_id": 5,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_010"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "question": "How do you check for failed systemd services on Linux?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "Use:\n\n```bash\nsystemctl list-units --failed\n```\n\nThis checks for failed `systemd` units/services on Linux.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [1] lists `systemctl list-units --failed` under Service Management (systemd), which directly supports using it to check failed systemd units/services on Linux.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "Directly answers the question with the standard systemctl command to list failed systemd units/services.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "commoncommands.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "commoncommands.md",
+          "chunk_id": "commoncommands_026"
+        },
+        {
+          "citation_id": 3,
+          "source": "commoncommands.md",
+          "chunk_id": "commoncommands_025"
+        },
+        {
+          "citation_id": 4,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_000"
+        },
+        {
+          "citation_id": 5,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_083"
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "question": "What is the CATALINA_HOME path for the Tomcat SB-UAT environment?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The `CATALINA_HOME` path for the Tomcat SB-UAT environment is:\n\n`/opt/mbse-sb/SB/runtime/tomcat/apache-tomcat-9.0.104-29090` [1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [1] explicitly sets CATALINA_HOME to `/opt/mbse-sb/SB/runtime/tomcat/apache-tomcat-9.0.104-29090`.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly provides the requested CATALINA_HOME path for the Tomcat SB-UAT environment.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "tomcat_env_config.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "tomcat_env_config.md",
+          "chunk_id": "tomcat_env_config_090"
+        },
+        {
+          "citation_id": 3,
+          "source": "tomcat_env_config.md",
+          "chunk_id": "tomcat_env_config_091"
+        },
+        {
+          "citation_id": 4,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_087"
+        },
+        {
+          "citation_id": 5,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_084"
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "question": "What is the Electronic Pool Notification (EPN) system?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The Electronic Pool Notification System (\u201cEPN\u201d) is an electronic communication network used to transmit MBS pool allocation information quickly, efficiently, and reliably.[1] It is used to communicate pool allocations for SBON and TFTD positions, and the service is also extended to STIP trades.[1]\n\nEPN is separate from MBSD Clearing membership: all Clearing Members must also be EPN members, but EPN members are not necessarily Clearing Members.[1] EPN allocations are not subject to Risk Management, and EPN is a non-guaranteed service.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by the context. It accurately states EPN's purpose, its use for SBON, TFTD, and STIP trades, the distinction between EPN and MBSD Clearing membership, and that EPN allocations are not subject to Risk Management and the service is non-guaranteed, all of which are explicitly stated in Source [1].",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly defines the Electronic Pool Notification (EPN) system and explains its purpose, use cases, membership relationship to MBSD Clearing, and non-guaranteed nature. It fully addresses the question.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_027"
+        },
+        {
+          "citation_id": 3,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_028"
+        },
+        {
+          "citation_id": 4,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_042"
+        },
+        {
+          "citation_id": 5,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_032"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "question": "What are the types of EPN messages?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The types of EPN messages are:  \n\n- **Original Notification (\u201cON\u201d)** \u2014 used by the seller to notify the buyer of the pools it will deliver for outstanding TBA positions.[1]  \n- **Cancel & Correct (\u201cCC\u201d)** \u2014 also called a Pool Substitution message; used by the seller to tell the buyer to disregard pools from a previously submitted ON and replace them with the new pool details in the CC message.[1]  \n- **Don\u2019t Know (\u201cDK\u201d)** \u2014 used by the buyer to notify the seller that it does not agree with the terms of a previously sent ON; buyers can also DK replacement pools from a CC.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by Source [1], which lists the three EPN message types and describes each exactly as stated: Original Notification, Cancel & Correct/Pool Substitution, and Don\u2019t Know.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly and completely identifies the types of EPN messages and briefly explains each: Original Notification, Cancel & Correct, and Don\u2019t Know.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_032"
+        },
+        {
+          "citation_id": 2,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_029"
+        },
+        {
+          "citation_id": 4,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_031"
+        },
+        {
+          "citation_id": 5,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_027"
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "question": "What is a mortgage-backed security?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "A mortgage-backed security is a security representing an ownership interest in a pool of mortgage loans made by financial institutions to finance purchases of homes or other real estate.[1] These securities are created when mortgage loans are packaged, or \u201cpooled,\u201d by issuers or servicers and then sold to investors.[1] As borrowers repay the underlying mortgage loans, investors receive payments of interest and principal.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by the context, specifically Source [1], which states that mortgage-backed securities represent ownership interests in mortgage loans, are created by pooling loans by issuers or servicers, are sold to investors, and provide investors with interest and principal payments as borrowers repay the loans.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly and completely defines a mortgage-backed security, explains that it is backed by a pool of mortgage loans, describes how the loans are pooled and sold to investors, and notes that investors receive principal and interest payments from borrower repayments.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_034"
+        },
+        {
+          "citation_id": 2,
+          "source": "Introduction.txt",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_037"
+        },
+        {
+          "citation_id": 4,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_036"
+        },
+        {
+          "citation_id": 5,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_035"
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "question": "What are the processing steps in MBSD as a CCP?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The MBSD processing steps as a CCP for MBSD Clearing Members are: [1]\n\n1. Trade comparison and reporting [1]  \n2. Risk Management [1]  \n3. TBA netting \u2014 for Settlement Balance Order Destined (\u201cSBOD\u201d) trades only [1]  \n4. Do-Not-Allocate (DNA) [1]  \n5. EPN allocation [1]  \n6. Pool comparison [1]  \n7. Pool netting [1]  \n8. Expanded Pool netting [1]  \n9. TBA Re-Price [1]  \n10. Settlement versus FICC [1]  \n11. Cash Settlement [1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer exactly reproduces the MBSD processing steps for MBSD Clearing Members listed in the provided context, including the SBOD limitation for TBA netting.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly and completely addresses the question by listing the MBSD processing steps as a CCP in a clear, ordered format.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "Introduction.txt",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_039"
+        },
+        {
+          "citation_id": 3,
+          "source": "PoolComparison.txt",
+          "chunk_id": "PoolComparison_046"
+        },
+        {
+          "citation_id": 4,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_040"
+        },
+        {
+          "citation_id": 5,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_027"
+        }
+      ]
+    },
+    {
+      "id": "q31",
+      "question": "What is TBA netting and when does it occur?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "TBA netting is the MBSD process that reduces members\u2019 overall TBA settlement obligations by netting eligible TBA trades versus FICC within their SIFMA-defined Class.[4][3] Eligible trades are TBA trades submitted as Settlement Balance Order Destined (\u201cSBOD\u201d) and fully matched; the resulting net obligations become Settlement Balance Order (\u201cSBON\u201d) positions.[1] TBA Trade-for-Trades (\u201cTFTDs\u201d) are not eligible for the TBA Net.[1]\n\nIt occurs three business days before the SIFMA-established settlement date, known as \u201c72 Hour Day.\u201d[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. It accurately states that TBA netting reduces settlement obligations by netting eligible TBA trades versus FICC within SIFMA-defined Classes, that eligible trades are fully matched SBOD trades, that final net obligations become SBON positions, that TFTDs are not eligible, and that the process occurs three business days before the SIFMA settlement date on 72 Hour Day.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly defines TBA netting as the MBSD process for reducing eligible TBA settlement obligations through netting, identifies eligible and ineligible trades, and clearly states when it occurs: three business days before the SIFMA-established settlement date, on 72 Hour Day.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "TBANetting.txt",
+          "chunk_id": "TBANetting_053"
+        },
+        {
+          "citation_id": 2,
+          "source": "TBANetting.txt",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_040"
+        },
+        {
+          "citation_id": 4,
+          "source": "TBANetting.txt",
+          "chunk_id": "TBANetting_052"
+        },
+        {
+          "citation_id": 5,
+          "source": "TBAAllocationandDNA.txt",
+          "chunk_id": "TBAAllocationandDNA_049"
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "question": "What is the MBSD DNA service?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The MBSD DNA (\u201cDo-Not-Allocate\u201d) service allows members to execute a \u201cpair-off\u201d when they have two or more offsetting SBON and/or TFTD TBA positions within the same TBA CUSIP and CSD.[1] DNA excludes those positions from the allocation process, avoiding the need to deliver the related pools.[1]\n\nIt is available only for trades settling on SIFMA CSD and may be submitted via RTTM\u00ae on 48-hour and 24-hour days from opening until the cutoff.[1] If the offsetting positions have different prices, a DNA TAP is generated to account for the cash differences.[1] STIPs and SPTs are not eligible for DNA services.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer accurately restates the provided context about MBSD DNA service, including pair-off eligibility, exclusion from allocation, SIFMA CSD limitation, RTTM submission timing, DNA TAP for price differences, and ineligibility of STIPs and SPTs. All claims are directly supported by Source [1].",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly defines the MBSD DNA service, explains its purpose and function, and includes relevant eligibility, timing, and processing details. It fully addresses the question.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "TBAAllocationandDNA.txt",
+          "chunk_id": "TBAAllocationandDNA_051"
+        },
+        {
+          "citation_id": 2,
+          "source": "TBAAllocationandDNA.txt",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_042"
+        },
+        {
+          "citation_id": 4,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_039"
+        },
+        {
+          "citation_id": 5,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_040"
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "question": "What is the purpose of the MBSD Pool Comparison and Netting service?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The purpose of the MBSD CCP Pool Comparison and Netting service is to maximize overall savings by reducing the number of pool settlements.[1] Matched Pool Instructs that meet the criteria for pool netting are netted to further reduce the number and value of securities settlements that need to occur.[3]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is directly supported by the context. Source [1] states that the service was designed to maximize overall savings by reducing the number of pool settlements, and Source [3] states that matched eligible Pool Instructs are netted to further decrease the number and value of securities settlements.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly states the service's purpose: to maximize savings by reducing the number of pool settlements through comparison and netting, including reducing the number and value of securities settlements.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "PoolComparison.txt",
+          "chunk_id": "PoolComparison_046"
+        },
+        {
+          "citation_id": 2,
+          "source": "PoolComparison.txt",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_043"
+        },
+        {
+          "citation_id": 4,
+          "source": "Introduction.txt",
+          "chunk_id": "Introduction_044"
+        },
+        {
+          "citation_id": 5,
+          "source": "PoolComparison.txt",
+          "chunk_id": "PoolComparison_048"
+        }
+      ]
+    },
+    {
+      "id": "q34",
+      "question": "How do you start the web app in the SB environment?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To start the web app in the SB environment:\n\n1. Login to the client region. [1]  \n2. Navigate to `/runtime/bin/`. [1]  \n3. Run: [1]\n\n```bash\nlet-daemons-MBSE2.sh start-web-app\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [1] explicitly lists the steps to start the web app: login to client region, navigate to `/runtime/bin/`, and run `let-daemons-MBSE2.sh start-web-app`.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly provides the steps and command needed to start the web app in the SB environment.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_076"
+        },
+        {
+          "citation_id": 2,
+          "source": "sbtasks.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_087"
+        },
+        {
+          "citation_id": 4,
+          "source": "tomcat_env_config.md",
+          "chunk_id": "tomcat_env_config_090"
+        },
+        {
+          "citation_id": 5,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_089"
+        }
+      ]
+    },
+    {
+      "id": "q35",
+      "question": "How do you start background jobs for alerts in the SB environment?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To start the background jobs for alerts in the SB environment:\n\n1. Login to the client region.[1]\n2. Run these commands:[1]\n\n```bash\nlet-daemons start-bbg-route2\nlet-daemons start-feacknak\nlet-daemons start-rtau2\nlet-daemons start-rtc\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [1] and Source [2] explicitly state the steps to start background jobs for alerts: login to the client region and run the four listed let-daemons commands.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly provides the steps and specific commands needed to start the alert background jobs in the SB environment.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_076"
+        },
+        {
+          "citation_id": 2,
+          "source": "sbtasks.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "tomcat_env_config.md",
+          "chunk_id": "tomcat_env_config_090"
+        },
+        {
+          "citation_id": 4,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_083"
+        },
+        {
+          "citation_id": 5,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_077"
+        }
+      ]
+    },
+    {
+      "id": "q36",
+      "question": "How do you refresh SSL security cache in IBM MQ after certificate changes?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To refresh the SSL/TLS security cache in IBM MQ after certificate changes, run:\n\n```bash\necho \"REFRESH SECURITY TYPE(SSL)\" | runmqsc <QMGR_NAME>\n```\n\nReplace `<QMGR_NAME>` with the queue manager name. This command is specifically listed for refreshing the SSL cache after certificate changes.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [1] explicitly lists the command `echo \"REFRESH SECURITY TYPE(SSL)\" | runmqsc <QMGR_NAME>` with the comment 'Refresh SSL cache after certificate changes,' and the explanation about replacing `<QMGR_NAME>` is consistent with the placeholder usage.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly provides the correct IBM MQ MQSC command to refresh the SSL/TLS security cache after certificate changes and shows how to run it against a queue manager.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_072"
+        },
+        {
+          "citation_id": 3,
+          "source": "mq_error_2035.md",
+          "chunk_id": "mq_error_2035_062"
+        },
+        {
+          "citation_id": 4,
+          "source": "mq_troubleshooting.md",
+          "chunk_id": "mq_troubleshooting_073"
+        },
+        {
+          "citation_id": 5,
+          "source": "mq_error_2035.md",
+          "chunk_id": "mq_error_2035_060"
+        }
+      ]
+    },
+    {
+      "id": "q37",
+      "question": "What is the T2 timestamp in EPN?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The T2 time-stamp in EPN is the official time at which an EPN message is validated by EPN.[1] It is the key time-stamp used to determine \u201cgood delivery,\u201d meaning whether the pools were allocated before the 3:00 p.m. ET deadline on 48-hour day; 3:00:01 p.m. is considered late delivery.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by the context. Source [1] explicitly states that the T2 time-stamp is the official time the message is validated by EPN and is used to determine good delivery, with pools needing allocation prior to 3:00 p.m. ET on 48-hour day and 3:00:01 being late.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly defines the T2 timestamp in EPN and explains its significance for validation and good delivery deadlines.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_031"
+        },
+        {
+          "citation_id": 3,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_028"
+        },
+        {
+          "citation_id": 4,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_030"
+        },
+        {
+          "citation_id": 5,
+          "source": "ElectronicPoolNotification.txt",
+          "chunk_id": "ElectronicPoolNotification_027"
+        }
+      ]
+    },
+    {
+      "id": "q38",
+      "question": "How do you check replication lag in PostgreSQL?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To check replication lag in PostgreSQL, run this query on the primary server: [1]\n\n```sql\nSELECT client_addr, state, sent_lsn, write_lsn, flush_lsn, replay_lsn,\n       pg_wal_lsn_diff(sent_lsn, replay_lsn) AS byte_lag\nFROM pg_stat_replication;\n```\n\nThe `byte_lag` value shows the replication lag in bytes between `sent_lsn` and `replay_lsn`.[1]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer directly matches the PostgreSQL replication lag query provided in the context, including that it should be run on the primary and uses pg_wal_lsn_diff(sent_lsn, replay_lsn) as byte_lag.",
+      "answer_relevance_score": 4,
+      "answer_relevance_reason": "The answer provides a valid and common way to check PostgreSQL replication lag from the primary using pg_stat_replication and pg_wal_lsn_diff, and explains the byte lag. However, it is not fully complete because it only covers byte-based lag on the primary and does not mention time-based lag methods such as replay_lag columns or checking pg_last_xact_replay_timestamp() on a standby.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_023"
+        },
+        {
+          "citation_id": 2,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_002"
+        },
+        {
+          "citation_id": 4,
+          "source": "mysql_troubleshooting.md",
+          "chunk_id": "mysql_troubleshooting_011"
+        },
+        {
+          "citation_id": 5,
+          "source": "postgresql_troubleshooting.md",
+          "chunk_id": "postgresql_troubleshooting_018"
+        }
+      ]
+    },
+    {
+      "id": "q39",
+      "question": "What Tomcat instances are configured in the MBSE SB-UAT environment?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "The MBSE SB-UAT environment has two configured Tomcat instances:\n\n- **Port 29090:** `/opt/mbse-sb/SB/runtime/tomcat/apache-tomcat-9.0.104-29090` [3]\n- **Port 29080:** `/opt/mbse-sb/SB/runtime/tomcat/apache-tomcat-9.0.104-29080` [3]",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is completely supported by Source [3], which explicitly lists two Tomcat instances for ports 29090 and 29080 with the exact paths provided.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly identifies the configured Tomcat instances in the MBSE SB-UAT environment, including both ports and installation paths, which fully addresses the question.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "tomcat_env_config.md",
+          "chunk_id": "tomcat_env_config_090"
+        },
+        {
+          "citation_id": 2,
+          "source": "tomcat_env_config.md",
+          "chunk_id": "chunk_2"
+        },
+        {
+          "citation_id": 3,
+          "source": "tomcat_env_config.md",
+          "chunk_id": "tomcat_env_config_091"
+        },
+        {
+          "citation_id": 4,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_087"
+        },
+        {
+          "citation_id": 5,
+          "source": "sbtasks.md",
+          "chunk_id": "sbtasks_084"
+        }
+      ]
+    },
+    {
+      "id": "q40",
+      "question": "How do you check memory usage on Linux?",
+      "hit_rate": 1,
+      "recall_at_5": 1.0,
+      "mrr": 1.0,
+      "answer": "To check memory usage on Linux, run: [1]\n\n```bash\nfree -h\ncat /proc/meminfo | head -5\n```",
+      "faithfulness_score": 5,
+      "faithfulness_reason": "The answer is fully supported by Source [1], which lists the exact Linux memory usage commands `free -h` and `cat /proc/meminfo | head -5` under 'Check Memory Usage'.",
+      "answer_relevance_score": 5,
+      "answer_relevance_reason": "The answer directly provides valid Linux commands to check memory usage (`free -h` and `/proc/meminfo`), which fully addresses the user's question.",
+      "citations": [
+        {
+          "citation_id": 1,
+          "source": "commoncommands.md",
+          "chunk_id": "chunk_1"
+        },
+        {
+          "citation_id": 2,
+          "source": "commoncommands.md",
+          "chunk_id": "commoncommands_025"
+        },
+        {
+          "citation_id": 3,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_003"
+        },
+        {
+          "citation_id": 4,
+          "source": "mongodb_troubleshooting.md",
+          "chunk_id": "mongodb_troubleshooting_004"
+        },
+        {
+          "citation_id": 5,
+          "source": "oracle_troubleshooting.md",
+          "chunk_id": "oracle_troubleshooting_017"
+        }
+      ]
+    }
+  ]
+}

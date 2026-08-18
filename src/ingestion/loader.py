@@ -33,13 +33,26 @@ def load_documents(directory: str):
 
             docs = loader.load()
 
-            # Add useful metadata
+            # Add metadata for filtering and citations
+            category = file_path.parent.name
+            document_id = file_path.stem
             for doc in docs:
                 doc.metadata["file_name"] = file_path.name
                 doc.metadata["file_type"] = file_path.suffix.lower()
                 doc.metadata["source_path"] = str(file_path)
+                doc.metadata["category"] = category
+                doc.metadata["document_id"] = document_id
 
             documents.extend(docs)
+
+            # Print raw data for the first loaded document
+            if len(documents) == len(docs):
+                print("\n" + "=" * 60)
+                print("RAW FIRST DOCUMENT")
+                print("=" * 60)
+                print("METADATA:", documents[0].metadata)
+                print("BODY:", documents[0].page_content[:1000])
+                print("=" * 60 + "\n")
 
             print(f"✓ Loaded: {file_path}")
 

@@ -1,0 +1,322 @@
+[
+  {
+    "id": "q1",
+    "question": "What does MQRC_CONNECTION_BROKEN (error 2009) mean in IBM MQ?",
+    "ground_truth": "MQRC_CONNECTION_BROKEN means the connection to the queue manager has been lost, typically occurring mid-operation when a previously established connection is unexpectedly severed.",
+    "expected_sources": [
+      "mq_error_2009.md"
+    ]
+  },
+  {
+    "id": "q2",
+    "question": "What are common causes of IBM MQ error 2009?",
+    "ground_truth": "Common causes include queue manager shutdown or crash, network interruption, channel timeout due to DISCINT/HBINT settings, TCP keepalive misconfiguration, channel agent process failure, and resource exhaustion on the MQ server.",
+    "expected_sources": [
+      "mq_error_2009.md"
+    ]
+  },
+  {
+    "id": "q3",
+    "question": "How do you enable automatic client reconnection in IBM MQ?",
+    "ground_truth": "Set DEFRECON(YES) on the client connection channel using the command: ALTER CHANNEL(<CHANNEL_NAME>) CHLTYPE(CLNTCONN) DEFRECON(YES).",
+    "expected_sources": [
+      "mq_error_2009.md"
+    ]
+  },
+  {
+    "id": "q4",
+    "question": "What does MQRC_NOT_AUTHORIZED (error 2035) mean?",
+    "ground_truth": "MQRC_NOT_AUTHORIZED means the user is not authorized to perform the requested operation. It is one of the most common MQ errors in production and indicates a security or permission failure.",
+    "expected_sources": [
+      "mq_error_2035.md"
+    ]
+  },
+  {
+    "id": "q5",
+    "question": "How do you grant queue manager connect authority to a user in IBM MQ?",
+    "ground_truth": "Use the command: setmqaut -m <QMGR_NAME> -t qmgr -p <USER_ID> +connect +inq.",
+    "expected_sources": [
+      "mq_error_2035.md"
+    ]
+  },
+  {
+    "id": "q6",
+    "question": "What does MQRC_Q_MGR_NOT_AVAILABLE (error 2059) mean?",
+    "ground_truth": "MQRC_Q_MGR_NOT_AVAILABLE means the queue manager is not available for connection. The application attempted to connect to a queue manager, but the queue manager is not running or is not reachable.",
+    "expected_sources": [
+      "mq_error_2059.md"
+    ]
+  },
+  {
+    "id": "q7",
+    "question": "What are the common causes of MQ error 2059?",
+    "ground_truth": "Common causes include the queue manager not running, listener not running, network connectivity issues such as firewall blocking the MQ port, incorrect connection parameters, channel not defined or inactive, and max channels reached.",
+    "expected_sources": [
+      "mq_error_2059.md"
+    ]
+  },
+  {
+    "id": "q8",
+    "question": "How do you check the status of all queue managers in IBM MQ?",
+    "ground_truth": "Use the dspmq command to list all queue managers and their status.",
+    "expected_sources": [
+      "mq_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q9",
+    "question": "What does MQRC 2053 mean and how do you resolve a full queue?",
+    "ground_truth": "MQRC 2053 means the queue has reached its maximum depth (Q_FULL). To resolve, check the current and max depth with DISPLAY QLOCAL, increase the max depth with ALTER QLOCAL MAXDEPTH, and check if the consuming application is running.",
+    "expected_sources": [
+      "mq_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "How do you check for stuck messages due to uncommitted transactions in IBM MQ?",
+    "ground_truth": "Use DISPLAY QSTATUS(<QUEUE_NAME>) TYPE(HANDLE) ALL to check locked messages, and DISPLAY CONN(*) TYPE(CONN) WHERE(UOWSTATE EQ UNRESOLVED) to find long-running uncommitted units of work.",
+    "expected_sources": [
+      "mq_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "Where are the MQ queue manager error logs located?",
+    "ground_truth": "Queue manager error logs are located at /var/mqm/qmgrs/<QMGR>/errors/AMQERR01.LOG, and system-wide MQ error logs at /var/mqm/errors/AMQERR01.LOG.",
+    "expected_sources": [
+      "mq_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "How do you run RDQM local queue testing?",
+    "ground_truth": "Run the command: /opt/mbse-sb/SB/Java/openjdk8/bin/java -cp './*' com.broadridge.mbse.javalib.util.MQReadWriteUtility /opt/mbse-sb/SB/runtime/SB_Tools/mq_utility_new/mqutil/properties_pmco READ, after updating all required values.",
+    "expected_sources": [
+      "RDQMTesting.md"
+    ]
+  },
+  {
+    "id": "q13",
+    "question": "What is MongoDB error 11000?",
+    "ground_truth": "MongoDB error 11000 is a duplicate key error, occurring when an insert or update would create a duplicate value for a unique index.",
+    "expected_sources": [
+      "mongodb_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q14",
+    "question": "How do you enable slow query profiling in MongoDB?",
+    "ground_truth": "Use db.setProfilingLevel(1, { slowms: 100 }) to enable profiling for queries slower than 100ms, then view results with db.system.profile.find().sort({ ts: -1 }).limit(10).pretty().",
+    "expected_sources": [
+      "mongodb_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q15",
+    "question": "How do you check replica set health in MongoDB?",
+    "ground_truth": "Use rs.status() to check replica set status including member states (PRIMARY, SECONDARY, ARBITER), health status, and last oplog entry. Use rs.printReplicationInfo() and rs.printSecondaryReplicationInfo() to check replication lag.",
+    "expected_sources": [
+      "mongodb_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q16",
+    "question": "What is MySQL error 1205 and how do you diagnose it?",
+    "ground_truth": "MySQL error 1205 is lock wait timeout exceeded. Diagnose by querying information_schema.innodb_lock_waits joined with innodb_trx to find the blocking and waiting transactions, or use performance_schema.data_lock_waits in MySQL 8.0+.",
+    "expected_sources": [
+      "mysql_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q17",
+    "question": "How do you resolve MySQL error 1040 (too many connections)?",
+    "ground_truth": "Check current connections with SHOW STATUS LIKE 'Threads_connected' and SHOW PROCESSLIST. Increase max connections at runtime with SET GLOBAL max_connections = 500, and kill idle connections that have been sleeping for over 300 seconds.",
+    "expected_sources": [
+      "mysql_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q18",
+    "question": "What does MySQL error 2006 'server has gone away' mean?",
+    "ground_truth": "MySQL error 2006 commonly occurs when wait_timeout or interactive_timeout is too low, max_allowed_packet is too small for large queries, or the server crashed or restarted.",
+    "expected_sources": [
+      "mysql_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q19",
+    "question": "What is ORA-01555 snapshot too old?",
+    "ground_truth": "ORA-01555 is an Oracle error that occurs when a query cannot obtain a consistent read because the undo data needed to reconstruct the older version of the data has been overwritten.",
+    "expected_sources": [
+      "oracle_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q20",
+    "question": "How do you find blocking sessions in Oracle?",
+    "ground_truth": "Query v$lock and v$session to find where l1.block = 1, joining on lock id1 and id2 to identify the blocking session SID, serial#, username, and the blocked session details.",
+    "expected_sources": [
+      "oracle_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q21",
+    "question": "How do you check Oracle tablespace usage?",
+    "ground_truth": "Query dba_data_files and dba_free_space, calculating size_mb, used_mb, free_mb, and percent used per tablespace, ordered by percentage used descending.",
+    "expected_sources": [
+      "oracle_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q22",
+    "question": "How do you find blocking queries in PostgreSQL?",
+    "ground_truth": "Query pg_stat_activity joined with pg_locks to find processes where the lock is not granted, identifying the blocked PID, user, query and the blocking PID, user, and query.",
+    "expected_sources": [
+      "postgresql_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q23",
+    "question": "How do you check tables needing vacuum in PostgreSQL?",
+    "ground_truth": "Query pg_stat_user_tables filtering for n_dead_tup > 10000, selecting schemaname, relname, n_dead_tup, last_vacuum, and last_autovacuum, ordered by dead tuples descending.",
+    "expected_sources": [
+      "postgresql_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q24",
+    "question": "How do you check disk usage on a Linux server?",
+    "ground_truth": "Use 'df -h' to check filesystem disk usage and 'du -sh /var/log/*' to check sizes of specific directories.",
+    "expected_sources": [
+      "commoncommands.md"
+    ]
+  },
+  {
+    "id": "q25",
+    "question": "How do you check for failed systemd services on Linux?",
+    "ground_truth": "Use 'systemctl list-units --failed' to list all failed systemd services.",
+    "expected_sources": [
+      "commoncommands.md"
+    ]
+  },
+  {
+    "id": "q26",
+    "question": "What is the CATALINA_HOME path for the Tomcat SB-UAT environment?",
+    "ground_truth": "CATALINA_HOME is set to /opt/mbse-sb/SB/runtime/tomcat/apache-tomcat-9.0.104-29090.",
+    "expected_sources": [
+      "tomcat_env_config.md"
+    ]
+  },
+  {
+    "id": "q27",
+    "question": "What is the Electronic Pool Notification (EPN) system?",
+    "ground_truth": "EPN provides an electronic communication network for transmitting MBS pool allocation information quickly, efficiently, and reliably. It is used to communicate pool allocations for SBON and TFTD positions and is extended to STIP trades. EPN is a non-guaranteed service separate from MBSD Clearing membership.",
+    "expected_sources": [
+      "ElectronicPoolNotification.txt"
+    ]
+  },
+  {
+    "id": "q28",
+    "question": "What are the types of EPN messages?",
+    "ground_truth": "There are four types: Original Notification (ON) used by sellers to notify buyers of pools to deliver, Cancel & Correct (CC) for pool substitution, Don't Know (DK) used by buyers to reject an ON, and Cancel (CX) used by sellers to cancel a previously sent ON.",
+    "expected_sources": [
+      "ElectronicPoolNotification.txt"
+    ]
+  },
+  {
+    "id": "q29",
+    "question": "What is a mortgage-backed security?",
+    "ground_truth": "A mortgage-backed security represents an ownership interest in mortgage loans made by financial institutions to finance a borrower's purchase of a home or other real estate. They are created when mortgage loans are pooled by issuers or servicers and securities are issued for sale to investors.",
+    "expected_sources": [
+      "Introduction.txt"
+    ]
+  },
+  {
+    "id": "q30",
+    "question": "What are the processing steps in MBSD as a CCP?",
+    "ground_truth": "MBSD processing consists of: 1) Trade comparison and reporting, 2) Risk Management, 3) TBA netting for SBOD trades, 4) Do-Not-Allocate (DNA), 5) EPN allocation, 6) Pool comparison, 7) Pool netting, 8) Expanded Pool netting, 9) TBA Re-Price, 10) Settlement versus FICC, 11) Cash Settlement.",
+    "expected_sources": [
+      "Introduction.txt"
+    ]
+  },
+  {
+    "id": "q31",
+    "question": "What is TBA netting and when does it occur?",
+    "ground_truth": "TBA netting reduces members' overall TBA settlement obligations by netting trades versus FICC. It occurs three business days prior to the SIFMA established settlement date (72 Hour Day). All TBA trades designated as SBOD that have been fully matched are netted, with final positions designated as SBON positions.",
+    "expected_sources": [
+      "TBANetting.txt"
+    ]
+  },
+  {
+    "id": "q32",
+    "question": "What is the MBSD DNA service?",
+    "ground_truth": "The MBSD DNA (Do-Not-Allocate) service allows members to execute a pair-off when they have two or more offsetting SBON and/or TFTD TBA positions within the same TBA CUSIP and CSD, excluding these positions from the allocation process and avoiding the need to deliver pools. STIPs and SPTs are not eligible for DNA.",
+    "expected_sources": [
+      "TBAAllocationandDNA.txt"
+    ]
+  },
+  {
+    "id": "q33",
+    "question": "What is the purpose of the MBSD Pool Comparison and Netting service?",
+    "ground_truth": "The MBSD CCP Pool Comparison and Netting service was designed to maximize overall savings by reducing the number of pool settlements. Members allocate pools via EPN, and FICC generates pool instructs which can be bilaterally compared or force compared prior to Pool Net and Pool Conversion on Delivery Date-1.",
+    "expected_sources": [
+      "PoolComparison.txt"
+    ]
+  },
+  {
+    "id": "q34",
+    "question": "How do you start the web app in the SB environment?",
+    "ground_truth": "Login to client region, navigate to /runtime/bin/, and run: let-daemons-MBSE2.sh start-web-app.",
+    "expected_sources": [
+      "sbtasks.md"
+    ]
+  },
+  {
+    "id": "q35",
+    "question": "How do you start background jobs for alerts in the SB environment?",
+    "ground_truth": "Login to client region and run the commands: let-daemons start-bbg-route2, let-daemons start-feacknak, let-daemons start-rtau2, and let-daemons start-rtc.",
+    "expected_sources": [
+      "sbtasks.md"
+    ]
+  },
+  {
+    "id": "q36",
+    "question": "How do you refresh SSL security cache in IBM MQ after certificate changes?",
+    "ground_truth": "Run: REFRESH SECURITY TYPE(SSL) using runmqsc to refresh the SSL cache after certificate changes on the queue manager.",
+    "expected_sources": [
+      "mq_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q37",
+    "question": "What is the T2 timestamp in EPN?",
+    "ground_truth": "The T2 timestamp represents the official time the EPN message is validated by EPN. It is the timestamp used to determine good delivery — pools must be allocated prior to 3:00 p.m. ET on 48-hour day, and 3:00:01 is considered late delivery.",
+    "expected_sources": [
+      "ElectronicPoolNotification.txt"
+    ]
+  },
+  {
+    "id": "q38",
+    "question": "How do you check replication lag in PostgreSQL?",
+    "ground_truth": "Query pg_stat_replication on the primary to check client_addr, state, sent_lsn, write_lsn, flush_lsn, replay_lsn, and calculate byte_lag using pg_wal_lsn_diff(sent_lsn, replay_lsn).",
+    "expected_sources": [
+      "postgresql_troubleshooting.md"
+    ]
+  },
+  {
+    "id": "q39",
+    "question": "What Tomcat instances are configured in the MBSE SB-UAT environment?",
+    "ground_truth": "Two Tomcat instances are configured: one on port 29090 at /opt/mbse-sb/SB/runtime/tomcat/apache-tomcat-9.0.104-29090 and one on port 29080 at /opt/mbse-sb/SB/runtime/tomcat/apache-tomcat-9.0.104-29080.",
+    "expected_sources": [
+      "tomcat_env_config.md"
+    ]
+  },
+  {
+    "id": "q40",
+    "question": "How do you check memory usage on Linux?",
+    "ground_truth": "Use 'free -h' to display memory usage in human-readable format, or 'cat /proc/meminfo | head -5' for detailed memory information.",
+    "expected_sources": [
+      "commoncommands.md"
+    ]
+  }
+]

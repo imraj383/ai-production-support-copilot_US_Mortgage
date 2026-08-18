@@ -1,22 +1,27 @@
-import sys
 from pathlib import Path
+import sys
 
 project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root / "src"))
 
 from ingestion.build_vector_db import vector_db
-from generation.llm import generate_answer
 
-input_text = input("Enter your query: ")
-query = input_text.strip()
 
-results = vector_db.similarity_search(
-    query,
-    k=4,
-)
+def vector_search(query, k=10):
+    """
+    Perform semantic/vector search using ChromaDB.
 
-context = "\n\n".join([result.page_content for result in results])
-print("Context for LLM:\n", context)
+    Args:
+        query: User's search query.
+        k: Number of documents to retrieve.
 
-answer = generate_answer(context, query)
-print("Answer:", answer)
+    Returns:
+        List of LangChain Document objects.
+    """
+
+    results = vector_db.similarity_search(
+        query,
+        k=k
+    )
+
+    return results

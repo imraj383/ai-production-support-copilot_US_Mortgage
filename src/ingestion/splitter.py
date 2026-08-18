@@ -28,4 +28,9 @@ def split_documents(documents, chunk_size=800, chunk_overlap=100):
 
     chunks = splitter.split_documents(documents)
 
+    # Add chunk IDs based on document_id
+    for idx, chunk in enumerate(chunks):
+        document_id = chunk.metadata.get("document_id", "unknown")
+        chunk.metadata["chunk_id"] = f"{document_id}_{idx:03d}"
+
     return chunks
